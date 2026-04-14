@@ -1,5 +1,3 @@
-import java.util.Objects;
-
 public class Employee {
     private String employeeId;
     private String firstName;
@@ -17,24 +15,33 @@ public class Employee {
         return employeeId;
     }
 
+    public String getFirstName() {
+        return firstName;
+    }
+
+    public double getBaseSalary() {
+        return baseSalary;
+    }
+
     public double calculateMonthlyCost() {
         return baseSalary;
     }
 
     public String introduceYourself() {
-        return firstName + " " + lastName;
+        return "I am " + firstName + " " + lastName;
     }
 
     @Override
     public String toString() {
-        return employeeId + " " + firstName + " " + lastName + " " + baseSalary;
+        return employeeId + " " + firstName + " " + lastName + " salary: " + baseSalary;
     }
 
     @Override
     public boolean equals(Object obj) {
         if (this == obj) return true;
         if (!(obj instanceof Employee)) return false;
-        Employee e = (Employee) obj;
-        return Objects.equals(employeeId, e.employeeId);
+
+        Employee other = (Employee) obj;
+        return this.employeeId.equals(other.employeeId);
     }
 }
